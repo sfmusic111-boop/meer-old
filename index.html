@@ -1,1 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b0f19" />
+  <title>PUBG Store Larkana</title>
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Rajdhani:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #090d16;
+      --bg-card: #121826;
+      --bg-input: #1a2234;
+      --border: #263147;
+      --accent-gold: #f59e0b;
+      --accent-gold-hover: #d97706;
+      --accent-cyan: #06b6d4;
+      --accent-purple: #8b5cf6;
+      --accent-green: #10b981;
+      --accent-amber: #f59e0b;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --danger: #ef4444;
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding-bottom: 90px;
+    }
+
+    .gaming-font { font-family: 'Rajdhani', sans-serif; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(9, 13, 22, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .brand-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: linear-gradient(135deg, #f59e0b, #b45309);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; font-weight: 800; color: #090d16;
+    }
+    .brand-text h1 { font-size: 18px; font-weight: 700; color: #fff; }
+    .brand-text span { font-size: 11px; color: var(--accent-gold); font-weight: 600; text-transform: uppercase; }
+
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .btn-sm {
+      background: var(--bg-input); border: 1px solid var(--border); color: var(--text-main);
+      padding: 7px 11px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .btn-admin { background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.4); color: var(--accent-gold); }
+    .badge { background: var(--accent-gold); color: #090d16; font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 99px; }
+
+    /* Container */
+    .container { max-width: 600px; margin: 0 auto; padding: 16px; }
+
+    /* Folder Cards */
+    .hero { margin-bottom: 18px; }
+    .hero h2 { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+    .hero p { font-size: 13px; color: var(--text-muted); }
+
+    .folders-grid { display: flex; flex-direction: column; gap: 14px; }
+    .folder-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 18px; display: flex; align-items: center; gap: 15px; cursor: pointer;
+      transition: 0.2s;
+    }
+    .folder-card:hover { transform: translateY(-2px); border-color: var(--accent-gold); }
+
+    .folder-icon {
+      width: 56px; height: 56px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center; font-size: 28px; flex-shrink: 0;
+    }
+    .f-phones .folder-icon { background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.35); }
+    .f-parts .folder-icon { background: rgba(6, 182, 212, 0.15); border: 1px solid rgba(6, 182, 212, 0.35); }
+    .f-acc .folder-icon { background: rgba(139, 92, 246, 0.15); border: 1px solid rgba(139, 92, 246, 0.35); }
+
+    .folder-content { flex: 1; }
+    .folder-tag { font-size: 10px; font-weight: 700; text-transform: uppercase; margin-bottom: 3px; display: inline-block; }
+    .f-phones .folder-tag { color: var(--accent-gold); }
+    .f-parts .folder-tag { color: var(--accent-cyan); }
+    .f-acc .folder-tag { color: var(--accent-purple); }
+    .folder-content h3 { font-size: 17px; font-weight: 700; color: #fff; margin-bottom: 3px; }
+    .folder-content p { font-size: 12.5px; color: var(--text-muted); line-height: 1.4; }
+    .folder-arrow { font-size: 20px; color: var(--text-muted); }
+
+    /* Views */
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Forms */
+    .back-btn {
+      background: var(--bg-card); border: 1px solid var(--border); color: var(--text-main);
+      padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer;
+      margin-bottom: 14px; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .form-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 18px; }
+    .form-header { border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 16px; }
+    .form-header h2 { font-size: 19px; color: var(--accent-gold); }
+    .form-group { margin-bottom: 16px; }
+    .form-label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 7px; color: #e5e7eb; }
+    input, select, textarea {
+      width: 100%; background: var(--bg-input); border: 1px solid var(--border); color: #fff;
+      padding: 11px 13px; border-radius: 10px; font-size: 14px; outline: none;
+    }
+    textarea { min-height: 85px; resize: vertical; }
+
+    .chip-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      background: var(--bg-input); border: 1px solid var(--border); color: var(--text-muted);
+      padding: 8px 13px; border-radius: 10px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    }
+    .chip.selected { background: rgba(245, 158, 11, 0.18); border-color: var(--accent-gold); color: var(--accent-gold); }
+    .chip.selected-cyan { background: rgba(6, 182, 212, 0.18); border-color: var(--accent-cyan); color: var(--accent-cyan); }
+    .chip.selected-purple { background: rgba(139, 92, 246, 0.18); border-color: var(--accent-purple); color: var(--accent-purple); }
+
+    .btn-submit {
+      width: 100%; background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #090d16; border: none; padding: 14px; border-radius: 12px;
+      font-size: 15px; font-weight: 800; cursor: pointer; margin-top: 6px;
+    }
+
+    /* Admin Dashboard */
+    .admin-tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+    .admin-tab {
+      flex: 1; padding: 10px; background: var(--bg-card); border: 1px solid var(--border);
+      color: var(--text-muted); border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; text-align: center;
+    }
+    .admin-tab.active { border-color: var(--accent-gold); color: var(--accent-gold); background: rgba(245, 158, 11, 0.1); }
+
+    .order-item {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px;
+    }
+    .order-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .order-id { font-weight: 700; color: var(--accent-gold); font-size: 13px; }
+
+    .status-pill {
+      font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 99px;
+      background: rgba(245, 158, 11, 0.15); color: var(--accent-gold);
+    }
+    .status-pill.reviewed { background: rgba(6, 182, 212, 0.15); color: var(--accent-cyan); }
+    .status-pill.arranged { background: rgba(16, 185, 129, 0.15); color: var(--accent-green); }
+
+    .order-details { font-size: 13px; color: #d1d5db; line-height: 1.55; margin-bottom: 10px; }
+    .order-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand" onclick="goHome()">
+      <div class="brand-icon">P</div>
+      <div class="brand-text">
+        <h1 class="gaming-font" id="headerShopName">PUBG Store Larkana</h1>
+        <span>Gaming Phones • Parts • Gear</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn-sm btn-admin" onclick="openAdmin()">
+        <span>Shop Admin</span>
+        <span class="badge" id="orderCountBadge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- HOME VIEW: 3 FOLDERS -->
+    <div id="homeView" class="view active">
+      <div class="hero">
+        <h2>Select Demand Folder</h2>
+        <p>Choose a folder below and submit your requirement. We will review and arrange it for you!</p>
+      </div>
+
+      <div class="folders-grid">
+        <div class="folder-card f-phones" onclick="openFolder('phones')">
+          <div class="folder-icon">🎮</div>
+          <div class="folder-content">
+            <span class="folder-tag">Folder 01 • Devices</span>
+            <h3>Gaming Phones on Demand</h3>
+            <p>60 / 90 / 120 FPS Gaming Phones • PTA, Non-PTA, JV, CPID • Select GB</p>
+          </div>
+          <div class="folder-arrow">›</div>
+        </div>
+
+        <div class="folder-card f-parts" onclick="openFolder('parts')">
+          <div class="folder-icon">🛠️</div>
+          <div class="folder-content">
+            <span class="folder-tag">Folder 02 • Spare Parts</span>
+            <h3>Gaming Phone Parts on Demand</h3>
+            <p>Screen / Panel, Body, Back Glass, Front Glass, SIM Tray, Battery & more</p>
+          </div>
+          <div class="folder-arrow">›</div>
+        </div>
+
+        <div class="folder-card f-acc" onclick="openFolder('accessories')">
+          <div class="folder-icon">🎧</div>
+          <div class="folder-content">
+            <span class="folder-tag">Folder 03 • Gear & Protection</span>
+            <h3>Gaming Phone Accessories on Demand</h3>
+            <p>Back Covers, Matte Back Sheets, Screen Guards, Triggers, Coolers</p>
+          </div>
+          <div class="folder-arrow">›</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOLDER 1: GAMING PHONES -->
+    <div id="phonesView" class="view">
+      <button class="back-btn" onclick="goHome()">← Back to Folders</button>
+      <div class="form-box">
+        <div class="form-header"><h2>🎮 Gaming Phones on Demand</h2></div>
+        <form onsubmit="submitPhoneDemand(event)">
+          <div class="form-group">
+            <label class="form-label">Mobile Model Name *</label>
+            <input type="text" id="p_model" placeholder="e.g. Redmi K40, iPhone 13 Pro" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">PTA / Approval Status *</label>
+            <div class="chip-group" id="p_pta_group">
+              <div class="chip selected" data-val="PTA Approved" onclick="selectSingleChip(this, 'p_pta_group')">PTA Approved</div>
+              <div class="chip" data-val="Non-PTA" onclick="selectSingleChip(this, 'p_pta_group')">Non-PTA</div>
+              <div class="chip" data-val="JV / Sim Lock" onclick="selectSingleChip(this, 'p_pta_group')">JV / Sim Lock</div>
+              <div class="chip" data-val="CPID Approved" onclick="selectSingleChip(this, 'p_pta_group')">CPID Approved</div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Select Storage (GB) *</label>
+            <div class="chip-group" id="p_gb_group">
+              <div class="chip" data-val="64 GB" onclick="selectSingleChip(this, 'p_gb_group')">64 GB</div>
+              <div class="chip selected" data-val="128 GB" onclick="selectSingleChip(this, 'p_gb_group')">128 GB</div>
+              <div class="chip" data-val="256 GB" onclick="selectSingleChip(this, 'p_gb_group')">256 GB</div>
+              <div class="chip" data-val="512 GB" onclick="selectSingleChip(this, 'p_gb_group')">512 GB</div>
+              <div class="chip" data-val="1 TB" onclick="selectSingleChip(this, 'p_gb_group')">1 TB</div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">PUBG FPS Requirement *</label>
+            <div class="chip-group" id="p_fps_group">
+              <div class="chip" data-val="60 FPS" onclick="selectSingleChip(this, 'p_fps_group')">60 FPS</div>
+              <div class="chip selected" data-val="90 FPS" onclick="selectSingleChip(this, 'p_fps_group')">90 FPS</div>
+              <div class="chip" data-val="120 FPS" onclick="selectSingleChip(this, 'p_fps_group')">120 FPS</div>
+              <div class="chip" data-val="Any FPS" onclick="selectSingleChip(this, 'p_fps_group')">Any / Standard</div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Preferred Color / Condition</label>
+            <input type="text" id="p_color" placeholder="e.g. Black, White, 10/10 Box Pack" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Your Name *</label>
+            <input type="text" id="p_cust" placeholder="Enter your name" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Your WhatsApp / Mobile Number *</label>
+            <input type="tel" id="p_phone" placeholder="03XX-XXXXXXX" required />
+          </div>
+          <button type="submit" class="btn-submit">Submit Demand Application</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- FOLDER 2: GAMING PHONE PARTS -->
+    <div id="partsView" class="view">
+      <button class="back-btn" onclick="goHome()">← Back to Folders</button>
+      <div class="form-box">
+        <div class="form-header"><h2 style="color:var(--accent-cyan);">🛠️ Gaming Phone Parts on Demand</h2></div>
+        <form onsubmit="submitPartsDemand(event)">
+          <div class="form-group">
+            <label class="form-label">Mobile Model Name *</label>
+            <input type="text" id="pt_model" placeholder="e.g. iPhone 11, Redmi Note 10 Pro" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Mobile Color *</label>
+            <input type="text" id="pt_color" placeholder="e.g. Midnight Black, Gold" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Select Required Parts (Tap multiple) *</label>
+            <div class="chip-group" id="pt_chips">
+              <div class="chip" data-val="Screen / Panel" onclick="toggleMultiChip(this, 'selected-cyan')">Screen / Panel</div>
+              <div class="chip" data-val="Full Body" onclick="toggleMultiChip(this, 'selected-cyan')">Full Body</div>
+              <div class="chip" data-val="Back Glass" onclick="toggleMultiChip(this, 'selected-cyan')">Back Glass</div>
+              <div class="chip" data-val="Front Glass" onclick="toggleMultiChip(this, 'selected-cyan')">Front Glass</div>
+              <div class="chip" data-val="SIM Tray" onclick="toggleMultiChip(this, 'selected-cyan')">SIM Tray</div>
+              <div class="chip" data-val="Battery" onclick="toggleMultiChip(this, 'selected-cyan')">Battery</div>
+              <div class="chip" data-val="Charging Jack" onclick="toggleMultiChip(this, 'selected-cyan')">Charging Jack</div>
+              <div class="chip" data-val="Camera Glass" onclick="toggleMultiChip(this, 'selected-cyan')">Camera Glass</div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Parts Description / Quality</label>
+            <textarea id="pt_desc" placeholder="Write details..."></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Your Name *</label>
+            <input type="text" id="pt_cust" placeholder="Enter your name" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Your WhatsApp Number *</label>
+            <input type="tel" id="pt_phone" placeholder="03XX-XXXXXXX" required />
+          </div>
+          <button type="submit" class="btn-submit" style="background:linear-gradient(135deg,#06b6d4,#0891b2);">Submit Demand Application</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- FOLDER 3: ACCESSORIES -->
+    <div id="accessoriesView" class="view">
+      <button class="back-btn" onclick="goHome()">← Back to Folders</button>
+      <div class="form-box">
+        <div class="form-header"><h2 style="color:var(--accent-purple);">🎧 Gaming Phone Accessories on Demand</h2></div>
+        <form onsubmit="submitAccDemand(event)">
+          <div class="form-group">
+            <label class="form-label">Mobile Model Name *</label>
+            <input type="text" id="ac_model" placeholder="e.g. iPhone 14 Pro Max, Poco F5" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Select Accessories (Tap multiple) *</label>
+            <div class="chip-group" id="ac_chips">
+              <div class="chip" data-val="Back Cover / Case" onclick="toggleMultiChip(this, 'selected-purple')">Back Cover / Case</div>
+              <div class="chip" data-val="Back Sheet / Skin" onclick="toggleMultiChip(this, 'selected-purple')">Back Sheet / Skin</div>
+              <div class="chip" data-val="Screen Guard" onclick="toggleMultiChip(this, 'selected-purple')">Screen Guard</div>
+              <div class="chip" data-val="Matte / UV Glass" onclick="toggleMultiChip(this, 'selected-purple')">Matte / UV Glass</div>
+              <div class="chip" data-val="Camera Protector" onclick="toggleMultiChip(this, 'selected-purple')">Camera Protector</div>
+              <div class="chip" data-val="PUBG Triggers" onclick="toggleMultiChip(this, 'selected-purple')">PUBG Triggers</div>
+              <div class="chip" data-val="Cooling Fan" onclick="toggleMultiChip(this, 'selected-purple')">Cooling Fan</div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Design / Color / Details</label>
+            <textarea id="ac_desc" placeholder="Write details..."></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Your Name *</label>
+            <input type="text" id="ac_cust" placeholder="Enter your name" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Your WhatsApp Number *</label>
+            <input type="tel" id="ac_phone" placeholder="03XX-XXXXXXX" required />
+          </div>
+          <button type="submit" class="btn-submit" style="background:linear-gradient(135deg,#8b5cf6,#6d28d9);">Submit Demand Application</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- SUBMIT CONFIRMATION -->
+    <div id="successView" class="view">
+      <div class="form-box" style="text-align:center;">
+        <div style="font-size:40px;margin-bottom:10px;">🎉</div>
+        <h2>Application Submitted!</h2>
+        <p style="color:var(--text-muted);font-size:13px;margin:10px 0;">Your demand is registered with PUBG Store Larkana. The shopkeeper will review and contact you on WhatsApp.</p>
+        <button class="back-btn" style="width:100%;justify-content:center;" onclick="goHome()">+ Submit Another Demand</button>
+      </div>
+    </div>
+
+    <!-- ADMIN DASHBOARD -->
+    <div id="adminView" class="view">
+      <button class="back-btn" onclick="goHome()">← Back to Store</button>
+
+      <div class="admin-tabs">
+        <div class="admin-tab active" id="tabOrders" onclick="switchAdminTab('orders')">Customer Demands</div>
+        <div class="admin-tab" id="tabSettings" onclick="switchAdminTab('settings')">Shop Settings</div>
+      </div>
+
+      <div id="adminOrdersPanel">
+        <div id="ordersList"></div>
+      </div>
+
+      <div id="adminSettingsPanel" style="display:none;">
+        <div class="form-box">
+          <div class="form-header"><h2>⚙️ Shop Settings</h2></div>
+          <div class="form-group">
+            <label class="form-label">Shop Name</label>
+            <input type="text" id="set_shopName" value="PUBG Store Larkana" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Shop WhatsApp Number (Format: 923XXXXXXXXX)</label>
+            <input type="tel" id="set_whatsapp" placeholder="923001234567" />
+          </div>
+          <button class="btn-submit" onclick="saveSettings()">Save Settings</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const defaultSettings = { shopName: 'PUBG Store Larkana', whatsapp: '923000000000' };
+
+    function getSettings() {
+      const saved = localStorage.getItem('psl_settings');
+      return saved ? JSON.parse(saved) : defaultSettings;
+    }
+
+    function getOrders() {
+      const saved = localStorage.getItem('psl_orders');
+      return saved ? JSON.parse(saved) : [];
+    }
+
+    function saveOrders(orders) {
+      localStorage.setItem('psl_orders', JSON.stringify(orders));
+      updateBadge();
+    }
+
+    function updateBadge() {
+      const orders = getOrders();
+      const needsReview = orders.filter(o => o.status === 'Pending Review').length;
+      document.getElementById('orderCountBadge').textContent = needsReview || orders.length;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const s = getSettings();
+      document.getElementById('headerShopName').textContent = s.shopName;
+      document.getElementById('set_shopName').value = s.shopName;
+      document.getElementById('set_whatsapp').value = s.whatsapp === '923000000000' ? '' : s.whatsapp;
+      updateBadge();
+    });
+
+    function showView(viewId) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById(viewId).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goHome() { showView('homeView'); }
+    function openFolder(type) {
+      if (type === 'phones') showView('phonesView');
+      if (type === 'parts') showView('partsView');
+      if (type === 'accessories') showView('accessoriesView');
+    }
+
+    function openAdmin() { renderOrders(); showView('adminView'); }
+
+    function switchAdminTab(tab) {
+      document.getElementById('tabOrders').classList.toggle('active', tab === 'orders');
+      document.getElementById('tabSettings').classList.toggle('active', tab === 'settings');
+      document.getElementById('adminOrdersPanel').style.display = tab === 'orders' ? 'block' : 'none';
+      document.getElementById('adminSettingsPanel').style.display = tab === 'settings' ? 'none' : 'block';
+    }
+
+    function selectSingleChip(el, groupId) {
+      document.querySelectorAll(`#${groupId} .chip`).forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+    }
+
+    function toggleMultiChip(el, activeClass) { el.classList.toggle(activeClass); }
+    function getSingleChipValue(groupId) {
+      const sel = document.querySelector(`#${groupId} .chip.selected`);
+      return sel ? sel.dataset.val : '';
+    }
+    function getMultiChipValues(groupId, activeClass) {
+      return Array.from(document.querySelectorAll(`#${groupId} .chip.${activeClass}`)).map(c => c.dataset.val);
+    }
+
+    // Submit Phones
+    function submitPhoneDemand(e) {
+      e.preventDefault();
+      const model = document.getElementById('p_model').value.trim();
+      const pta = getSingleChipValue('p_pta_group');
+      const gb = getSingleChipValue('p_gb_group');
+      const fps = getSingleChipValue('p_fps_group');
+      const color = document.getElementById('p_color').value.trim() || 'Any';
+      const cust = document.getElementById('p_cust').value.trim();
+      const phone = document.getElementById('p_phone').value.trim();
+
+      const orderId = 'PSL-' + Math.floor(100 + Math.random() * 900);
+      const summary = `🎮 *NEW DEMAND - PUBG STORE LARKANA*\n🆔 *Order ID:* #${orderId}\n📂 *Folder:* Gaming Phones on Demand\n📱 *Model:* ${model}\n✅ *Status:* ${pta}\n💾 *Storage:* ${gb}\n⚡ *PUBG FPS:* ${fps}\n🎨 *Color/Cond:* ${color}\n👤 *Customer:* ${cust} (${phone})`;
+
+      saveOrder({
+        id: orderId, folder: 'Gaming Phones on Demand',
+        title: `${model} (${gb} • ${pta} • ${fps})`,
+        details: `Color/Cond: ${color}`,
+        customer: cust, phone: phone, summary: summary
+      });
+      e.target.reset();
+    }
+
+    // Submit Parts
+    function submitPartsDemand(e) {
+      e.preventDefault();
+      const parts = getMultiChipValues('pt_chips', 'selected-cyan');
+      if (parts.length === 0) { alert('Please select at least one mobile part.'); return; }
+      const model = document.getElementById('pt_model').value.trim();
+      const color = document.getElementById('pt_color').value.trim();
+      const desc = document.getElementById('pt_desc').value.trim() || 'Standard';
+      const cust = document.getElementById('pt_cust').value.trim();
+      const phone = document.getElementById('pt_phone').value.trim();
+
+      const orderId = 'PSL-' + Math.floor(100 + Math.random() * 900);
+      const summary = `🛠️ *NEW DEMAND - PUBG STORE LARKANA*\n🆔 *Order ID:* #${orderId}\n📂 *Folder:* Gaming Phone Parts on Demand\n📱 *Model:* ${model}\n🎨 *Phone Color:* ${color}\n🔧 *Parts Needed:* ${parts.join(', ')}\n📝 *Details:* ${desc}\n👤 *Customer:* ${cust} (${phone})`;
+
+      saveOrder({
+        id: orderId, folder: 'Gaming Phone Parts',
+        title: `${model} (${color})`,
+        details: `Parts: ${parts.join(', ')} | Note: ${desc}`,
+        customer: cust, phone: phone, summary: summary
+      });
+      e.target.reset();
+      document.querySelectorAll('#pt_chips .chip').forEach(c => c.classList.remove('selected-cyan'));
+    }
+
+    // Submit Acc
+    function submitAccDemand(e) {
+      e.preventDefault();
+      const items = getMultiChipValues('ac_chips', 'selected-purple');
+      if (items.length === 0) { alert('Please select at least one accessory.'); return; }
+      const model = document.getElementById('ac_model').value.trim();
+      const desc = document.getElementById('ac_desc').value.trim() || 'Any available';
+      const cust = document.getElementById('ac_cust').value.trim();
+      const phone = document.getElementById('ac_phone').value.trim();
+
+      const orderId = 'PSL-' + Math.floor(100 + Math.random() * 900);
+      const summary = `🎧 *NEW DEMAND - PUBG STORE LARKANA*\n🆔 *Order ID:* #${orderId}\n📂 *Folder:* Gaming Accessories\n📱 *Model:* ${model}\n🛡️ *Accessories:* ${items.join(', ')}\n📝 *Details:* ${desc}\n👤 *Customer:* ${cust} (${phone})`;
+
+      saveOrder({
+        id: orderId, folder: 'Gaming Accessories',
+        title: `${model}`,
+        details: `Items: ${items.join(', ')} | Note: ${desc}`,
+        customer: cust, phone: phone, summary: summary
+      });
+      e.target.reset();
+      document.querySelectorAll('#ac_chips .chip').forEach(c => c.classList.remove('selected-purple'));
+    }
+
+    function saveOrder(orderObj) {
+      const orders = getOrders();
+      orderObj.status = 'Pending Review'; // Naya order pehle review ke liye aayega
+      orderObj.date = new Date().toLocaleString();
+      orders.unshift(orderObj);
+      saveOrders(orders);
+      showView('successView');
+    }
+
+    // Admin Rendering
+    function renderOrders() {
+      const list = document.getElementById('ordersList');
+      const orders = getOrders();
+      if (orders.length === 0) {
+        list.innerHTML = `<div class="form-box" style="text-align:center;color:var(--text-muted);padding:30px;">No customer demands submitted yet.</div>`;
+        return;
+      }
+
+      list.innerHTML = orders.map((o, idx) => `
+        <div class="order-item">
+          <div class="order-top">
+            <span class="order-id">#${o.id} • ${o.folder}</span>
+            <span class="status-pill ${o.status.toLowerCase().replace(/\s+/g, '-')}">${o.status}</span>
+          </div>
+          <div class="order-details">
+            <strong>${o.title}</strong><br/>
+            ${o.details}<br/>
+            <span style="color:var(--accent-gold);">Customer:</span> ${o.customer} (${o.phone})<br/>
+            <span style="font-size:11px;color:var(--text-muted);">${o.date}</span>
+          </div>
+          <div class="order-actions">
+            ${o.status === 'Pending Review' ?
+              `<button class="btn-sm" style="background:var(--accent-cyan);color:#000;font-weight:700;" onclick="reviewOrder(${idx})">✓ Mark as Reviewed</button>` :
+              `<button class="btn-sm" onclick="cycleStatus(${idx})">Change Status</button>`
+            }
+            <button class="btn-sm" style="color:#25D366;" onclick="waCustomer('${o.phone}', '${o.id}', '${o.title}')">WhatsApp Customer</button>
+            <button class="btn-sm" style="color:var(--danger);" onclick="deleteOrder(${idx})">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function reviewOrder(idx) {
+      const orders = getOrders();
+      orders[idx].status = 'Reviewed';
+      saveOrders(orders);
+      renderOrders();
+    }
+
+    function cycleStatus(idx) {
+      const orders = getOrders();
+      const states = ['Reviewed', 'Arranged', 'Delivered'];
+      const next = states[(states.indexOf(orders[idx].status) + 1) % states.length];
+      if (next !== undefined) orders[idx].status = next;
+      saveOrders(orders);
+      renderOrders();
+    }
+
+    function deleteOrder(idx) {
+      if (!confirm('Delete this demand?')) return;
+      const orders = getOrders();
+      orders.splice(idx, 1);
+      saveOrders(orders);
+      renderOrders();
+    }
+
+    function waCustomer(phone, id, title) {
+      let waNum = phone.replace(/[^0-9]/g, '');
+      if (waNum.startsWith('03')) waNum = '92' + waNum.slice(1);
+      const msg = `Assalam-o-Alaikum from *PUBG Store Larkana*! We have checked your demand (${id} - ${title}). We will update you shortly.`;
+      window.open(`https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function saveSettings() {
+      const shopName = document.getElementById('set_shopName').value.trim() || 'PUBG Store Larkana';
+      let whatsapp = document.getElementById('set_whatsapp').value.trim().replace(/[^0-9]/g, '');
+      if (whatsapp.startsWith('03')) whatsapp = '92' + whatsapp.slice(1);
+      localStorage.setItem('psl_settings', JSON.stringify({ shopName, whatsapp: whatsapp || '923000000000' }));
+      document.getElementById('headerShopName').textContent = shopName;
+      alert('Shop settings saved successfully!');
+    }
+  </script>
+</body>
+</html>
